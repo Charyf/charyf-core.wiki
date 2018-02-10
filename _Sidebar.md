@@ -5,7 +5,6 @@
   * [[Running the application]]
   * [[Creating your first program interface]]
 * [[Configuration]]
-  * [[Structure overview]]
   * [[Intent processors]]
   * [[Language parsers]]
   * [[Storage providers]]
