@@ -35,7 +35,10 @@ $ charyf generate skill Weather
       create    app/skills/weather/intents/adapt_private.rb
 ```
 
-This will generate the structure of the skill. You can try running a command line interface by typing ``charyf cli`` and writing the skill name "weather" to your chatbot.
+This will generate the structure of the skill.  Intent definitions are created for every intent processor that you have enabled. In this example we are using only **adapt** intent processor.
+
+You can try running a command line interface by typing ``charyf cli`` and writing the skill name "weather" to your chatbot.
+
 ```
 $ charyf cli
 Created program interface for process #16667.
@@ -51,3 +54,12 @@ Find me in /example_bot/app/skills/weather/controllers/base_controller.rb
 ```
 
 This is the default functionality provided by the generator. If you have received similar response, the skill has been loaded and its working.
+
+### Changing the intent definitions
+*This part is demonstrated on **adapt** intent processor.*
+
+### Writing the controller body
+
+### Using the responses folder
+
+
