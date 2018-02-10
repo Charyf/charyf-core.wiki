@@ -20,6 +20,21 @@ Using the charyf generate method, we can generate new skill structure using
 charyf generate skill Weather
 ```
 
+```
+ rycco@auth43-131  ~/home_assistant   master  charyf generate skill Weather
+      create  app/skills/weather.rb
+      create  app/skills/weather/controllers
+      create  app/skills/weather/controllers/base_controller.rb
+      create  app/skills/weather/intents
+      create  app/skills/weather/responses
+      create  app/skills/weather/responses/base
+      create  app/skills/weather/initializers
+      invoke  intents
+      invoke    adapt:intent
+      create    app/skills/weather/intents/adapt_public.rb
+      create    app/skills/weather/intents/adapt_private.rb
+```
+
 This will generate the structure of the skill. You can try running a command line interface by typing ``charyf cli`` and writing the skill name "weather" to your chatbot.
 ```
 $charyf cli
