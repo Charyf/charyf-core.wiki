@@ -8,5 +8,7 @@ Running said command will also initialize git repository: use ``-G`` or ``--skip
 
 Using ``-lib`` options, ``-skip-git`` option will be forced. When installing charyf as library, all files will be nested into directory named **charyf** insite the app directory. This is meant to prevent collisions with similar file structures such as ruby on rails.
 
-You can configure your charyf application during generation phase by setting enabled intent processors and storage providers. See [[Configuration]] to learn more. Available strategies are always listed in command help. ``charyf -h``
+You can configure your charyf application during generation phase by setting enabled intent processors and storage providers. See [[Configuration]] to learn more. 
+
+Available strategies are always listed in command help. ``charyf -h``
 
