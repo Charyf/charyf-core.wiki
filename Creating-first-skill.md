@@ -21,5 +21,19 @@ charyf generate skill Weather
 ```
 
 This will generate the structure of the skill. You can try running a command line interface by typing ``charyf cli`` and writing the skill name "weather" to your chatbot.
+```
+charyf cli
+Created program interface for process #16667.
+  Initialized development environment (Charyf 0.1.1)
+  Welcome to the Charyf CLI Interface.
+  Type ":help" for ist of available commands
+  To exit pres ctrl + c
+[User]   weather
+[Charyf] I am an example response for skill 'Weather'
+Find me in /Users/rycco/home_assistant/app/skills/weather/controllers/base_controller.rb
+ - - - 
+[User]   
+
+```
 
 This is the default functionality provided by the generator.
