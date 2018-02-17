@@ -97,6 +97,32 @@ Weather.public_routing_for :adapt do |routing|
 
 end
 ```
+
+Now we can edit the routing to handle requests for weather. We would like to match all sentences that contain words **what**, **weather** and location, e.g.: **in New York**. We can set the location as optional, when we ask for weather without specifying location, default location can be used.
+
+```ruby
+Weather.public_routing_for :adapt do |routing|
+
+  routing.register_keywords 'weather_kw', 'Weather'
+  routing.register_keywords 'what', 'what'
+  
+  # As you may notice, the regex notation is in python. This is due to adapt using python internally.
+  # Only difference in our case is the P inside ?P<.
+  routing.register_regex 'in (?P<location>.*)'
+  
+   
+  routing.intent('CurrentWeather')
+      # Required and optional keywords are not ordered.
+      .required('what')
+      .required('weather_kw')
+      # By using regexs as block, specifying only one named capture, we can reference them by this single capture name.
+      .optional('location')
+      .route_to('base', 'current')
+end
+```
+
+Now that we have defined intent for current weather, we can jump to controller and define the application logic.
+
 To learn more about adapt's syntax check, [Adapt intent processor Github page](https://github.com/Charyf/charyf-adapt-processor)
 
 ### Writing the controller body
