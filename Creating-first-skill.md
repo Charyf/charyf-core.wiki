@@ -71,8 +71,33 @@ Private routing on the other hand, defines utterances that are visible once we s
 - The private routing is currently ignored, as sessions and dialogues are not supported at the moment.
 ````
 
-To define public routing, we can take look at our current content of file *app/skills/weather/intents/adapt_public.rb*
+To define public routing, we can take look at and understand our current content of file *app/skills/weather/intents/adapt_public.rb*
 
+```ruby
+# We are defining public routing for the weather skill and adapt intent processor
+# To define routing for other intent processor, simply replace adapt with the name of desired intent processor.
+# Inside the do block, syntax specific for selected processor begins.
+Weather.public_routing_for :adapt do |routing|
+
+
+  # First we define keyword we want to spot.
+  # register_keywords(category, word, words*) - we can provide multiple alternative words for the same category
+  routing.register_keywords 'skill_name', 'Weather'
+  
+  # Once we are satisfied with our keyword definitions, we can continue to the routing.
+  
+  # We define the intent name, in our case "Example" 
+  routing.intent('Example')
+      # Than we specify required keywords, that should appear in the utterance.
+      # optional can be used to defined optional entities/
+      .required('skill_name')
+      # As a last step we define the controller name and action name which will handle this utterance.
+      # The controller name is stripped and must belong to the skill's namespace.
+      .route_to('base', 'example')
+
+end
+```
+To learn more about adapt's syntax check, [Adapt intent processor Github page](https://github.com/Charyf/charyf-adapt-processor)
 
 ### Writing the controller body
 
