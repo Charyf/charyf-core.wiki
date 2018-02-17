@@ -125,8 +125,54 @@ Now that we have defined intent for current weather, we can jump to controller a
 
 To learn more about adapt's syntax check, [Adapt intent processor Github page](https://github.com/Charyf/charyf-adapt-processor)
 
+Running the cli now, we should expect error at this state:
+```
+[User]   What is the weather like in New York?
+[Charyf] There was a problem processing your request. Check the logs please.
+```
+
+Controller action doesn't exists yet.
+```
+ NoMethodError: undefined method `current' for #<Weather::BaseController:0x007fa020ac1ad0>
+```
+
 ### Writing the controller body
 
+Now we can jump into the skill controller. Let's assume we have a simple service ready that returns simple weather descriptions like *sunny*, *rainy*, etc for a provided location.
+
+```ruby
+WeatherService.current("New York")
+=> "Sunny with few clouds"
+```
+
+We can delete the generated action inside our base controller
+```ruby
+  def example
+    msg = "I am an example response for skill 'Weather'"
+    msg << "\nFind me in #{__FILE__}"
+
+    reply(text: msg)
+  end
+```
+and implement our skill logic.
+```ruby
+  # In intent definition we routed the intent to action 'current'
+  def current
+
+    # We can use intent.matches to see what words has been matched on our keywords and regexs
+    location = intent.matches['location']
+    weather = WeatherService.current(location)
+
+    # Reply automatically replies on the interface that dispatched the message.
+    reply(text: "It is #{weather} in #{location}."
+
+  end
+```
+
+Congratulations, you have implemented you first response.
+
 ### Using the responses folder
+Sometimes you want to express the same response with multiple similar sentences. Charyf has builtin rendering and user can use responses folder the same way as views in RoR.
+
 
 
