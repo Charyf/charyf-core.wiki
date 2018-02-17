@@ -174,5 +174,17 @@ Congratulations, you have implemented you first response.
 ### Using the responses folder
 Sometimes you want to express the same response with multiple similar sentences. Charyf has builtin rendering and user can use responses folder the same way as views in RoR.
 
+To use responses rendering, first make **weather** and **location** instance variables inside the controller. This way we can access the in views using **@weather** and **@location**.
 
+Also we change ``reply(text: "..")`` to ``reply``. With no arguments, charyf will look into responses folder.
 
+Now we create a file *current.txt.erb* inside the *[skill]/responses/base/* folder.
+```erb
+<%= "It is #{@weather}." %>
+###
+<%= "It's #{@weather} in #{@location.capitalize}." %>
+###
+<%= "#{@weather} in #{@location}." %>
+```
+
+Using **###** as delimiter we can split the response to several equivalent responses. The engine will randomly pick one.
