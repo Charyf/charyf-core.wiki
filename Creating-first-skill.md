@@ -58,6 +58,22 @@ This is the default functionality provided by the generator. If you have receive
 ### Changing the intent definitions
 *This part is demonstrated on **adapt** intent processor.*
 
+As we seen above, the generator created two routing files for our new skill.
+```
+      create    app/skills/weather/intents/adapt_public.rb
+      create    app/skills/weather/intents/adapt_private.rb
+```
+
+Public routing defines utterances that are visible system-wide and act like an entry point to our skill.  
+Private routing on the other hand, defines utterances that are visible once we started 'session' with our skill. This means we have interacted with the skill right before. 
+
+````diff
+- The private routing is currently ignored, as sessions and dialogues are not supported at the moment.
+````
+
+To define public routing, we can take look at our current content of file *app/skills/weather/intents/adapt_public.rb*
+
+
 ### Writing the controller body
 
 ### Using the responses folder
