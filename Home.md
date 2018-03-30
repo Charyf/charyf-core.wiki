@@ -14,6 +14,7 @@ Welcome to Charyf WIKI
   * [[Dispatchers]]
   * [[Routing]]
   * [[Session providers]]
+* [[Changelog]]
 * [[Roadmap]]
 * [[Reporting an issue]]
 * [[Contributing]]
