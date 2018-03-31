@@ -109,17 +109,17 @@ To defing adapt intent definitions, we can take look at and understand our curre
 # We are defining public routing for the weather skill and adapt intent processor
 # To define routing for other intent processor, simply replace adapt with the name of desired intent processor.
 # Inside the do block, syntax specific for selected processor begins.
-Weather.public_routing_for :adapt do |routing|
+Adapt::Intent::Processor.instance.define do |nlp|
 
 
   # First we define keyword we want to spot.
   # register_keywords(category, word, words*) - we can provide multiple alternative words for the same category
-  routing.register_keywords 'skill_name', 'Weather'
+  nlp.register_keywords 'skill_name', 'Weather'
   
   # Once we are satisfied with our keyword definitions, we can continue to the routing.
   
   # We define the intent name, in our case "Example" 
-  routing.intent('Example')
+  nlp.intent('Example')
       # Than we specify required keywords, that should appear in the utterance.
       # optional can be used to defined optional entities/
       .required('skill_name')
@@ -130,17 +130,17 @@ end
 Now we can edit the routing to handle requests for weather. We would like to match all sentences that contain words **what**, **weather** and location, e.g.: **in New York**. We can set the location as optional, when we ask for weather without specifying location, default location can be used.
 
 ```ruby
-Weather.public_routing_for :adapt do |routing|
+Adapt::Intent::Processor.instance.define do |nlp|
 
-  routing.register_keywords 'weather_kw', 'Weather'
-  routing.register_keywords 'what', 'what'
+  nlp.register_keywords 'weather_kw', 'Weather'
+  nlp.register_keywords 'what', 'what'
   
   # As you may notice, the regex notation is in python. This is due to adapt using python internally.
   # Only difference in our case is the P inside ?P<.
-  routing.register_regex 'in (?P<location>.*)'
+  nlp.register_regex 'in (?P<location>.*)'
   
    
-  routing.intent('weather/current')
+  nlp.intent('weather/current')
       # Required and optional keywords are not ordered.
       .required('what')
       .required('weather_kw')
