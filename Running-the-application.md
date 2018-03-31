@@ -13,7 +13,11 @@ Server can be stopped by using the ``ctrl + c`` shortcut.
 
 ## Charyf console
 
+``charyf console`` or ``charyf c`` will load the source code, as well as run initializers but wont start the interfaces and the pipeline. An interactive console will start instead with all source code loaded. To dispatch synthetic request, synchronous dispatch may be used.
+
 ## Charyf cli
+
+``charyf cli`` will start the application as *server* but wont start any installed interfaces. Instead, only command line interface is enabled to allow quick testing of textual inputs and outputs of your chatbot.
 
 ---
 > Back: [[Creating new project]]  
