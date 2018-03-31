@@ -15,4 +15,4 @@ Available strategies are always listed in command help. ``charyf -h``
 
 ---
 > Back: [[Getting Started]]  
-> Next: [[Creating first skill]]
+> Next: [[Running the application]]
