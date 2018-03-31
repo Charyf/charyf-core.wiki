@@ -161,13 +161,15 @@ route 'weather/current', to: 'weather/base#current'
 Running the cli now, we should expect error at this state:
 ```
 [User]   What is the weather like in New York?
-[Charyf] There was a problem processing your request. Check the logs please.
+
+#<NoMethodError: undefined method `current' for #<Weather::BaseController:0x007fdc760710c0>>
+	/Users/rycco/.rvm/gems/ruby-2.2.2@charyf/gems/charyf-0.2.4/lib/charyf/engine/dispatcher/base.rb:78:in `spawn_controller'
+	/Users/rycco/.rvm/gems/ruby-2.2.2@charyf/gems/charyf_sig-1.1.2/lib/charyf_sig.rb:26:in `block in define'
+	/Users/rycco/.rvm/gems/ruby-2.2.2@charyf/gems/charyf-0.2.4/lib/charyf/engine/dispatcher/default.rb:44:in `dispatch_internal'
+	/Users/rycco/.rvm/gems/ruby-2.2.2@charyf/gems/charyf-0.2.4/lib/charyf/engine/dispatcher/base.rb:17:in `dispatch
 ```
 
-Controller action doesn't exists yet.
-```
- NoMethodError: undefined method `current' for #<Weather::BaseController:0x007fa020ac1ad0>
-```
+Controller action doesn't exists yet. The same error can be seen inside *log/development.log* file
 
 ### Writing the controller body
 
@@ -193,7 +195,7 @@ and implement our skill logic.
   def current
 
     # We can use intent.matches to see what words has been matched on our keywords and regexs
-    location = intent.matches['location']
+    location = intent.entities['location'] || 'Brno'
     weather = WeatherService.current(location)
 
     # Reply automatically replies on the interface that dispatched the message.
@@ -211,7 +213,8 @@ To use responses rendering, first make **weather** and **location** instance var
 
 Also we change ``reply(text: "..")`` to ``reply``. With no arguments, charyf will look into responses folder.
 
-Now we create a file *current.txt.erb* inside the *[skill]/responses/base/* folder.
+Now we create a file *current.txt.erb* inside the *[skill]/responses/[controller]/* folder.  
+In our case the path is *weather/responses/base/*
 ```erb
 <%= "It is #{@weather}." %>
 ###
