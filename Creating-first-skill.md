@@ -188,3 +188,7 @@ Now we create a file *current.txt.erb* inside the *[skill]/responses/base/* fold
 ```
 
 Using **###** as delimiter we can split the response to several equivalent responses. The engine will randomly pick one.
+
+---
+> Back: [[Running the application]]  
+> Next: [[Creating your first program interface]]
