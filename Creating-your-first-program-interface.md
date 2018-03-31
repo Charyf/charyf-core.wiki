@@ -1,4 +1,4 @@
 
 ---
-> Back: [[Installing new interface]]
+> Back: [[Installing new interface]]  
 > Next: [[Configuration]]
