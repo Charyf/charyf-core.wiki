@@ -32,13 +32,50 @@ $ charyf generate skill Weather
       create  app/skills/weather/initializers
       invoke  intents
       invoke    adapt:intent
-      create    app/skills/weather/intents/adapt_public.rb
-      create    app/skills/weather/intents/adapt_private.rb
+      create    app/skills/weather/intents/adapt/default_routing.adapt.rb
 ```
 
-This will generate the structure of the skill.  Intent definitions are created for every intent processor that you have enabled. In this example we are using only **adapt** intent processor.
+This will generate the structure of the skill.  Intent definitions are created for every intent processor that you have enabled. In this example we are using **adapt** intent processor and wit ai, which defines intents online inside wit.ai console.
+
+## Adding example route
+
+By looking in the contents of *app/skills/weather/intents/adapt/default_routing.adapt.rb* you can see that example intent was defined for us
+```
+Adapt.instance.load do |routing|
+
+  routing.register_keywords 'skill_name', 'Weather'
+
+  routing.intent('Weather/example')
+      .required('skill_name')
+
+end
+```
 
 You can try running a command line interface by typing ``charyf cli`` and writing the skill name "weather" to your chatbot.
+
+```
+$ charyf cli
+Created program interface for process #16667.
+  Initialized development environment (Charyf 0.1.1)
+  Welcome to the Charyf CLI Interface.
+  Type ":help" for ist of available commands
+  To exit pres ctrl + c
+[User]   weather
+[Charyf] Don't know where to route intent 'Weather/example'
+ - - - 
+[User]  
+```
+
+This is the deafult action invoked when unknown intent name is called. You can override this action inside the *app/skill_controller.rb*.
+
+To define routing, open the *config/routes.rb* file and insert following line
+
+```
+route 'weather/example', to: 'weather/base#example'
+```
+
+now run ``charyf cli`` again and you should see following output:
+
 
 ```
 $ charyf cli
@@ -54,25 +91,19 @@ Find me in /example_bot/app/skills/weather/controllers/base_controller.rb
 [User]  
 ```
 
-This is the default functionality provided by the generator. If you have received similar response, the skill has been loaded and its working.
+This is the default controller action provided by the generator. If you have received similar response, the skill has been loaded and its working.
 
 ### Changing the intent definitions
 *This part is demonstrated on **adapt** intent processor.*
 
-As we seen above, the generator created two routing files for our new skill.
+As we seen above, the generator created routing file for our new skill.
 ```
-      create    app/skills/weather/intents/adapt_public.rb
-      create    app/skills/weather/intents/adapt_private.rb
+      create    app/skills/weather/intents/adapt/default_routing.adapt.rb
 ```
 
-Public routing defines utterances that are visible system-wide and act like an entry point to our skill.  
-Private routing on the other hand, defines utterances that are visible once we started 'session' with our skill. This means we have interacted with the skill right before. 
+Default routing defines utterances that are visible system-wide and act like an entry point to our skill.  
 
-````diff
-- The private routing is currently ignored, as sessions and dialogues are not supported at the moment.
-````
-
-To define public routing, we can take look at and understand our current content of file *app/skills/weather/intents/adapt_public.rb*
+To defing adapt intent definitions, we can take look at and understand our current content of file *app/skills/weather/intents/adapt/default_routing.adapt.rb*
 
 ```ruby
 # We are defining public routing for the weather skill and adapt intent processor
@@ -92,9 +123,6 @@ Weather.public_routing_for :adapt do |routing|
       # Than we specify required keywords, that should appear in the utterance.
       # optional can be used to defined optional entities/
       .required('skill_name')
-      # As a last step we define the controller name and action name which will handle this utterance.
-      # The controller name is stripped and must belong to the skill's namespace.
-      .route_to('base', 'example')
 
 end
 ```
@@ -112,19 +140,23 @@ Weather.public_routing_for :adapt do |routing|
   routing.register_regex 'in (?P<location>.*)'
   
    
-  routing.intent('CurrentWeather')
+  routing.intent('weather/current')
       # Required and optional keywords are not ordered.
       .required('what')
       .required('weather_kw')
       # By using regexs as block, specifying only one named capture, we can reference them by this single capture name.
       .optional('location')
-      .route_to('base', 'current')
 end
 ```
 
-Now that we have defined intent for current weather, we can jump to controller and define the application logic.
-
 To learn more about adapt's syntax check, [Adapt intent processor Github page](https://github.com/Charyf/charyf-adapt-processor)
+
+Now that we have defined intent for current weather, we have to define that ``weather/current`` should be routed to our future current method inside the controller.
+
+Open *config/routes.rb* and append new route insde the do block
+```
+route 'weather/current', to: 'weather/base#current'
+```
 
 Running the cli now, we should expect error at this state:
 ```
