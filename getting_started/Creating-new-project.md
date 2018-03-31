@@ -12,3 +12,7 @@ You can configure your charyf application during generation phase by setting ena
 
 Available strategies are always listed in command help. ``charyf -h``
 
+
+---
+> Back: [[Getting Started]]  
+> Next: [[Creating first skill]]
