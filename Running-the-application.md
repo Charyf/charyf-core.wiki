@@ -1,4 +1,4 @@
 
 ---
-> Back: [[Getting Started]]  
-> Next: [[Running the application]]
+> Back: [[Creating new project]]  
+> Next: [[Creating first skill]]
