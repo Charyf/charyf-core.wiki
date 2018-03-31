@@ -3,6 +3,7 @@
   * [[Creating new project]]
   * [[Running the application]]
   * [[Creating first skill]]
+  * [[Installing new interface]]
   * [[Creating your first program interface]]
 * [[Configuration]]
   * [[Intent processors]]
