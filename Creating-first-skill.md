@@ -8,6 +8,7 @@ Charyf skill, can reply to a request multiple times, or not even once. Also skil
 
 To implement new skill, developer has to provide following definitions:
 * intent definitions
+* routing of intents to controller actions
 * controller actions
 * responses (optional, can be part of controller actions)
 
