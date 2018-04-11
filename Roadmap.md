@@ -3,6 +3,10 @@
 
 * Documentation
 
+* User context inside controller
+  * Provide a way to get user identification and user storage to allow storing information
+  * Also a way to unify the same user between several interfaces may be necessary. This would require some kind of mapper that would map interface wise user IDs to system wise IDs, and a way to define this mapping either in code or dynamically at runtime.
+
 ## On the list
 * Redis storage provider (see: https://github.com/Charyf/charyf-core/issues/2)
 
