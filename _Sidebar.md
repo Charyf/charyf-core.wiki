@@ -7,7 +7,6 @@
   * [[Creating your first program interface]]
 * [[Configuration]]
   * [[Intent processors]]
-  * [[Intent processors]]
   * [[Language parsers]]
   * [[Storage providers]]
   * [[Dispatchers]]
