@@ -1,0 +1,1 @@
+Create a table of available intent processors, link to their documentation and their supported languages.
