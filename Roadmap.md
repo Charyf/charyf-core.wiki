@@ -12,6 +12,8 @@
 
 * Create installer generators for all add-ons that will be automatically called when creating a new project, or manually when installing new add-on.
 
+* Remove language parsers from the system, this is a NLP specific thing that should be part of said NLP (currently Adapt)
+
 
 
 ## On the list
