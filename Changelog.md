@@ -1,3 +1,8 @@
+# Charyf v0.2.6
+
+## Language parsers
+
+Language parsers used to normalise text has been removed from charyf core. Those were not core functionality and were used only by Adapt intent processor. They are now part of it
 
 ***
 
