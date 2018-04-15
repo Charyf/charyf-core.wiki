@@ -15,13 +15,14 @@ Ruby version **>=2.1** is required.
 
 Running the **charyf** command should give you similar output.
 
-```Usage:
-charyf new APP_PATH [options]
+```
+Usage:
+  charyf new APP_PATH [options] 
 
 
 Options:
   -r, [--ruby=PATH]                          # Path to the Ruby binary of your choice
-                                             # Default: /usr/bin/ruby.exe
+                                             # Default: /Users/rycco/.rvm/rubies/ruby-2.2.2/bin/ruby
       [--skip-gemfile], [--no-skip-gemfile]  # Don't create a Gemfile
   -G, [--skip-git], [--no-skip-git]          # Skip .gitignore file
       [--skip-keeps], [--no-skip-keeps]      # Skip source control .keep files
@@ -37,26 +38,30 @@ Runtime options:
   -s, [--skip], [--no-skip]        # Skip files that already exist
 
 Strategies options:
-  -ip, [--intent-processors=one two three]    # Set of intent intent processors to be included in installation
-        Here is a list of currently available and supported intent processors,
-        that can be enabled during installation
-        If your processor isn't listed here, you can change it later in your project settings
-        adapt
-                Gem: adapt-charyf [">= 0.2"]
-                Ruby wrapper around python library from mycroft [adapt]
-                It uses building blocks as regexps or small expressions to define and determine intents.
-                see more at: https://github.com/Charyf/charyf-adapt-processor
-                                              # Default: ["adapt"]
-  -sp, [--storage-provider=STORAGE_PROVIDER]  # Storage provider to be installed by default.
-        Here is a list of currently available and supported storage providers,
-        that can be enabled during installation
-        If your provider  isn't listed here, you can change it later in your project settings
-        memory
-                Gem: charyf-memory-storage [">= 0.1"]
-                Memory storage does not provide permanent storage as the contract may require
-                but delivers enough capabilities for development and testing.
-                Should not be used on production environments as it is not persisted.
-                                              # Default: memory
+  [--intent-processors=one two three]    # Set of intent intent processors to be included in installation	
+	Here is a list of currently available and supported intent processors, 
+	that can be enabled during installation
+	If your processor isn't listed here, you can change it later in your project settings
+	adapt
+		Gem: adapt-charyf [">= 0.3"]
+		Ruby wrapper around python library from mycroft [adapt]. Works offline.
+		It uses building blocks as regexps or small expressions to define and determine intents.
+		see more at: https://github.com/Charyf/charyf-adapt-processor
+	wit
+		Gem: witai-charyf [">= 0.2"]
+		Charyf wrapper around WIT.ai service. Utilizes powerful NLP (works online as service).
+		Supports builtin entity tagging like datetimes, amounts, locations and more.
+                                         # Default: ["adapt"]
+  [--storage-provider=STORAGE_PROVIDER]  # Storage provider to be installed by default.	
+	Here is a list of currently available and supported storage providers, 
+	that can be enabled during installation
+	If your provider  isn't listed here, you can change it later in your project settings
+	memory
+		Gem: charyf-memory-storage [">= 0.1"]
+		Memory storage does not provide permanent storage as the contract may require
+		but delivers enough capabilities for development and testing.
+		Should not be used on production environments as it is not persisted.
+                                         # Default: memory
 
 Charyf options:
   -h, [--help], [--no-help]        # Show this help message and quit
