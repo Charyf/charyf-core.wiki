@@ -11,7 +11,7 @@ Using ``-lib`` option, ``-skip-git`` option will be forced. When installing char
 You can configure your charyf application during generation phase by setting enabled intent processors and storage providers. See [[Configuration]] to learn more. 
 
 Available strategies are always listed in command help. ``charyf -h``
-
+Consult [[Intent processors]] and [[Storage providers]] to learn more about avaiable strategies.
 
 ---
 > Back: [[Getting Started]]  
