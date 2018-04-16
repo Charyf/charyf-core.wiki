@@ -5,6 +5,8 @@
 | [Adapt](https://github.com/Charyf/charyf-adapt-processor) | adapt | Works offline. Support for keyword or regex entities. Require **python** in order to work (Wrapper of python library [Mycroft/adapt](https://github.com/MycroftAI/adapt)) |
 | [Wit.AI](https://github.com/Charyf/witai-charyf) | wit | Uses [Wit.AI](http://wit.ai/) to determine predefined intents for desired app. Intents are defined online and Charyf calls the API using your defined APP access key |
 
+Install name is the name of the strategy used with ``--intent-processors=`` argument during project generation.
+
 ---
 
 # Note
