@@ -6,6 +6,7 @@
   * [[Installing new interface]]
   * [[Creating your first program interface]]
 * [[Configuration]]
+  * [[Interfaces]]
   * [[Intent processors]]
   * [[Storage providers]]
   * [[Dispatchers]]
