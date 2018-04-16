@@ -13,6 +13,8 @@ You can configure your charyf application during generation phase by setting ena
 Available strategies are always listed in command help. ``charyf -h``  
 Consult [[Intent processors]] and [[Storage providers]] to learn more about avaiable strategies.
 
+``charyf new WeatherBot --intent-processors=adapt wit`` will create Charyf application named WeatherBot with two intent processors Adapt and Wit.AI.
+
 ---
 > Back: [[Getting Started]]  
 > Next: [[Running the application]]
