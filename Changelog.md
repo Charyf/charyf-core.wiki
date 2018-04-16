@@ -1,3 +1,30 @@
+# Charyf v0.2.8
+
+## Installers
+All installers hooked from add-ons (interfaces, intent processors, storage providers) are now run automatically on app generation.
+
+***
+
+# Charyf v0.2.7
+
+## Enabled interfaces
+Interfaces now must be enabled in application or environment config by adding them to list of enabled interfaces
+```ruby
+module MyChatbot
+  class Application < Charyf::Application
+
+    # ...
+
+    # Interfaces
+    config.enabled_interfaces = [:interface_name]
+
+    # ...
+  end
+end
+```
+
+***
+
 # Charyf v0.2.6
 
 ## Language parsers
