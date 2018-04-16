@@ -27,3 +27,7 @@ Example entities:
     grain: 'day'
 }
 ```
+
+# Contract
+
+TODO - define strategy contract here
