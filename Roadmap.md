@@ -10,11 +10,13 @@
 * Create routing generator
   * Extend generators to trigger routing generator on new skill.
 
-* Create installer generators for all add-ons that will be automatically called when creating a new project, or manually when installing new add-on.
+* ~~Create installer generators for all add-ons that will be automatically called when creating a new project, or manually when installing new add-on~~ **Done in v0.2.8**
 
-* Remove language parsers from the system, this is a NLP specific thing that should be part of said NLP (currently Adapt)
+* ~~Remove language parsers from the system, this is a NLP specific thing that should be part of said NLP (currently Adapt)~~ **Done in v0.2.6**
 
+* Gather multiple reply messages in single block that will be returned to interface after controller action is finished. 
 
+* Allow the reply function to be delayed by some period of time. The interface then should be responsible for sending the message later. This should be done to avoid sleeps in code until scheduled tasks are available.
 
 ## On the list
 * Redis storage provider (see: https://github.com/Charyf/charyf-core/issues/2)
